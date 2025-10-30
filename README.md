@@ -1,36 +1,134 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# LearnHub
+
+A simple web app where students, teachers, and self-learners can share learning resources (link + short description) and browse them publicly.
+
+## Features
+
+- **Public Resources**: Browse all shared learning resources (videos, articles, PDFs)
+- **Search & Filter**: Full-text search over titles and descriptions, filter by type
+- **User Dashboard**: View your own submissions with statistics
+- **Authentication**: Secure email/password sign up and login
+- **Submit Resources**: Share learning materials with the community
+
+## Tech Stack
+
+- **Frontend**: Next.js 16, React 19, TypeScript
+- **Styling**: Tailwind CSS v4
+- **Backend**: Supabase (PostgreSQL + Auth)
+- **Validation**: Zod
+- **Deployment**: Vercel (Frontend), Supabase Cloud (Database)
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
 
+- Node.js 18+ and npm
+- A Supabase account and project
+
+### Installation
+
+1. **Clone the repository**
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone <repository-url>
+cd learnhub
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. **Install dependencies**
+```bash
+npm install
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. **Set up environment variables**
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Create a `.env.local` file in the root directory:
 
-## Learn More
+```env
+NEXT_PUBLIC_SUPABASE_URL=your_supabase_project_url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+```
 
-To learn more about Next.js, take a look at the following resources:
+You can find these values in your Supabase project settings under API.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+4. **Run the development server**
+```bash
+npm run dev
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-## Deploy on Vercel
+## Database Setup
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The app uses Supabase with the following tables:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `profiles` - User profiles linked to auth.users
+- `resources` - Learning resources shared by users
+
+Row Level Security (RLS) is enabled to ensure:
+- Public read access to resources
+- Users can only delete their own resources
+- Authenticated users can insert resources
+
+## Deployment
+
+### Deploy to Vercel
+
+1. **Push your code to GitHub**
+
+2. **Connect to Vercel**
+   - Go to [vercel.com](https://vercel.com)
+   - Click "New Project"
+   - Import your GitHub repository
+
+3. **Configure Environment Variables**
+   In Vercel project settings, add:
+   - `NEXT_PUBLIC_SUPABASE_URL`
+   - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+
+4. **Deploy**
+   Vercel will automatically detect Next.js and deploy your app.
+
+### Pre-Deployment Checklist
+
+- ✅ Environment variables configured
+- ✅ Supabase RLS policies tested
+- ✅ Test account created
+- ✅ All features working (signup, login, submit, delete)
+
+## Security Features
+
+- **Open Redirect Protection**: Login redirects validated to prevent phishing
+- **RLS Policies**: Database-level access control
+- **Secure Authentication**: Supabase handles password hashing and session management
+- **Input Validation**: Zod schema validation on all forms
+- **Type Safety**: TypeScript strict mode enabled
+
+## Project Structure
+
+```
+learnhub/
+├── app/                    # Next.js App Router pages
+│   ├── auth/              # Authentication routes (login, signup, callback)
+│   ├── dashboard/         # User dashboard
+│   ├── resources/         # Public resources listing
+│   ├── submit/            # Resource submission form
+│   └── components/        # Shared React components
+├── lib/                    # Utility functions
+│   ├── supabase/          # Supabase client setup
+│   ├── auth/              # Auth helpers
+│   ├── resources/         # Resource query helpers
+│   └── validation/        # Zod schemas
+├── middleware.ts          # Route protection
+└── package.json
+```
+
+## Contributing
+
+This is an MVP project. Suggestions and improvements are welcome!
+
+## License
+
+MIT
+
+## Credits
+
+Built with Next.js, Supabase, and Tailwind CSS.

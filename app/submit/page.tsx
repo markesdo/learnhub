@@ -1,6 +1,7 @@
 import { getUserProfile } from "@/lib/auth/get-user";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
+import SubmitForm from "./submit-form";
 
 export default async function SubmitPage() {
   const data = await getUserProfile();
@@ -15,20 +16,7 @@ export default async function SubmitPage() {
             Submit a Resource
           </h1>
 
-          <div className="bg-white dark:bg-gray-800 rounded-lg shadow p-6">
-            <p className="text-gray-600 dark:text-gray-400">
-              Submit form will be implemented in the next milestone. 
-              {data?.user ? (
-                <span className="font-semibold text-green-600 dark:text-green-400 ml-2">
-                  Authentication working!
-                </span>
-              ) : (
-                <span className="font-semibold text-orange-600 dark:text-orange-400 ml-2">
-                  Middleware will redirect you to login.
-                </span>
-              )}
-            </p>
-          </div>
+          <SubmitForm />
         </div>
       </main>
 

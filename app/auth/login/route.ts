@@ -9,7 +9,12 @@ export async function POST(request: NextRequest) {
   const password = String(formData.get('password'))
   const returnUrl = String(formData.get('returnUrl') || '/dashboard')
 
-  let response = NextResponse.redirect(new URL(returnUrl, requestUrl))
+  // Validate returnUrl to prevent open redirects - only allow relative paths
+  const safeReturnUrl = returnUrl.startsWith('/') && !returnUrl.startsWith('//') 
+    ? returnUrl 
+    : '/dashboard'
+
+  let response = NextResponse.redirect(new URL(safeReturnUrl, requestUrl))
 
   const supabase = createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -41,7 +46,7 @@ export async function POST(request: NextRequest) {
   }
 
   // Success - redirect to return URL or dashboard
-  return NextResponse.redirect(`${requestUrl.origin}${returnUrl}`, {
+  return NextResponse.redirect(`${requestUrl.origin}${safeReturnUrl}`, {
     status: 301,
   })
 }
